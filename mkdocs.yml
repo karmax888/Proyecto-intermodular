@@ -1,0 +1,26 @@
+site_name: CreviPlay — Proyecto Intermodular ASIR
+site_description: Documentación técnica de la infraestructura TI para el estudio CreviPlay
+site_url: https://karmax888.github.io/Proyecto-intermodular/
+repo_url: https://github.com/karmax888/Proyecto-intermodular
+
+theme:
+  name: material
+  language: es
+  palette:
+    - scheme: slate
+      primary: deep purple
+      accent: cyan
+
+markdown_extensions:
+  - tables
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Inicio: index.md
+  - RA1 — Análisis: ra1-analisis.md
+  - RA2 — Diseño: ra2-diseno.md
+  - RA3 — Implementación: ra3-implementacion.md
