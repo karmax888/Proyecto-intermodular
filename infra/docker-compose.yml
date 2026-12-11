@@ -1,0 +1,131 @@
+services:
+  creviplay-proxy:
+    image: nginx:stable-alpine
+    container_name: creviplay-proxy
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - creviplay-web
+      - creviplay-git
+      - creviplay-monitor
+    networks:
+      net_frontend:
+        ipv4_address: 172.20.10.10
+      net_interna:
+        ipv4_address: 172.20.30.10
+
+  creviplay-web:
+    image: php:8.2-apache
+    container_name: creviplay-web
+    restart: always
+    volumes:
+      - ./web:/var/www/html
+    depends_on:
+      - creviplay-db
+    networks:
+      - net_frontend
+      - net_backend
+
+  creviplay-db:
+    image: mariadb:11
+    container_name: creviplay-db
+    restart: always
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      TZ: ${TZ}
+    volumes:
+      - vol_db_data:/var/lib/mysql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - net_backend
+
+  creviplay-git:
+    image: gitea/gitea:1.22-rootless
+    container_name: creviplay-git
+    restart: always
+    environment:
+      USER_UID: 1000
+      USER_GID: 1000
+      GITEA__database__DB_TYPE: mysql
+      GITEA__database__HOST: creviplay-db:3306
+      GITEA__database__NAME: ${MYSQL_GITEA_DB}
+      GITEA__database__USER: ${MYSQL_GITEA_USER}
+      GITEA__database__PASSWD: ${MYSQL_GITEA_PASSWORD}
+    ports:
+      - "2221:2222"
+    volumes:
+      - vol_gitea_data:/var/lib/gitea
+    depends_on:
+      - creviplay-db
+    networks:
+      - net_backend
+      - net_interna
+
+  creviplay-sftp:
+    image: atmoz/sftp:alpine
+    container_name: creviplay-sftp
+    restart: always
+    ports:
+      - "2222:22"
+    command: "creviplay:cambiar_sftp_pass:1001::assets"
+    volumes:
+      - vol_sftp_assets:/home/creviplay/assets
+    networks:
+      net_interna:
+        ipv4_address: 172.20.30.30
+
+  creviplay-monitor:
+    image: louislam/uptime-kuma:1
+    container_name: creviplay-monitor
+    restart: always
+    volumes:
+      - vol_monitor_data:/app/data
+    networks:
+      - net_interna
+
+creviplay-dns:
+    image: ubuntu/bind9:latest
+    container_name: creviplay-dns
+    restart: always
+    environment:
+      BIND9_USER: root
+      TZ: ${TZ}
+    ports:
+      - "53:53/udp"
+      - "53:53/tcp"
+    volumes:
+      - ./dns/named.conf.options:/etc/bind/named.conf.options:ro
+      - ./dns/named.conf.local:/etc/bind/named.conf.local:ro
+      - ./dns/db.creviplay.local:/etc/bind/db.creviplay.local:ro
+      - ./dns/db.172.20.30:/etc/bind/db.172.20.30:ro
+    networks:
+      net_interna:
+        ipv4_address: 172.20.30.20
+        
+networks:
+  net_frontend:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.10.0/24
+  net_backend:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.20.20.0/24
+  net_interna:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.30.0/24
+
+volumes:
+  vol_db_data:
+  vol_gitea_data:
+  vol_sftp_assets:
+  vol_monitor_data:

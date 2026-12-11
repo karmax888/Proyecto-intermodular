@@ -1,0 +1,15 @@
+$TTL    604800
+@       IN      SOA     ns1.creviplay.local. admin.creviplay.local. (
+                        2026121101      ; Serial
+                        604800          ; Refresh
+                        86400           ; Retry
+                        2419200         ; Expire
+                        604800 )        ; Negative Cache TTL
+
+; Servidor de nombres
+@       IN      NS      ns1.creviplay.local.
+
+; Registros PTR
+10      IN      PTR     git.creviplay.local.
+20      IN      PTR     ns1.creviplay.local.
+30      IN      PTR     sftp.creviplay.local.

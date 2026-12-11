@@ -1,0 +1,16 @@
+options {
+    directory "/var/cache/bind";
+
+    // Reenviadores para resolver dominios de Internet
+    forwarders {
+        1.1.1.1;
+        8.8.8.8;
+    };
+
+    recursion yes;
+    allow-query { any; };
+    listen-on { any; };
+    listen-on-v6 { none; };
+
+    dnssec-validation auto;
+};

@@ -1,0 +1,9 @@
+zone "creviplay.local" {
+    type master;
+    file "/etc/bind/db.creviplay.local";
+};
+
+zone "30.20.172.in-addr.arpa" {
+    type master;
+    file "/etc/bind/db.172.20.30";
+};
