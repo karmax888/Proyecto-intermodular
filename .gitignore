@@ -1,0 +1,31 @@
+# Variables de entorno y secretos (NUNCA subir contraseñas a GitHub)
+.env
+.env.*
+!.env.example
+
+# Certificados y claves privadas
+*.pem
+*.key
+*.crt
+*.p12
+
+# Datos persistentes de Docker, volúmenes y backups locales
+infra/**/data/
+backups/
+*.sql
+*.sql.gz
+*.tar.gz
+*.zip
+
+# Logs y archivos temporales
+*.log
+*.tmp
+
+# Archivos del sistema operativo (Windows / macOS)
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Entornos de editores y MkDocs (sitio compilado)
+.vscode/
+site/
