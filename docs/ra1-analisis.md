@@ -201,23 +201,23 @@ Ubicado en Crevillent (Alicante), un municipio históricamente vinculado a la in
 * **Servicios de Red e Internet (SRI):** Configuración de DNS interno, proxy inverso Nginx, HTTP/HTTPS, SSH y SFTP.
 * **Seguridad y Alta Disponibilidad (SAD):** Cifrado SSL/TLS, cortafuegos, protección contra fuerza bruta (Fail2ban), control de accesos, backups automatizados y recuperación ante fallos.
 
-### 5.5. Matriz de requisitos
+### 5.5. Matriz de trazabilidad de requisitos
 
-| ID | Tipo | Descripción resumida | Módulos ASIR | Estado |
-| :--- | :--- | :--- | :--- | :--- |
-| **RF-001** | Funcional | Catálogo web de videojuegos con ficha técnica y enlaces | IAW, ASGBD | Planificado |
-| **RF-002** | Funcional | Blog devlog y panel de administración autenticado | IAW, ASGBD, SAD | Planificado |
-| **RF-003** | Funcional | Servidor de control de versiones interno (Gitea/GitLab) | ASO, IAW, SRI | Planificado |
-| **RF-004** | Funcional | Resolución de nombres internos con DNS propio | SRI | Planificado |
-| **RF-005** | Funcional | Transferencia segura de assets y builds por SFTP | SRI, SAD | Planificado |
-| **RF-006** | Funcional | Administración remota segura por SSH con claves | ASO, SRI, SAD | Planificado |
-| **RNF-001** | No funcional | Tiempo de carga del portal web < 2 segundos | IAW, SRI | Planificado |
-| **RNF-002** | No funcional | Diseño web *responsive* (PC, tablet y móvil) | IAW | Planificado |
-| **RNF-003** | No funcional | Comunicaciones web cifradas mediante HTTPS (TLS 1.2+) | SRI, SAD | Planificado |
-| **RNF-004** | No funcional | Backups automáticos diarios de BD y archivos críticos | ASGBD, ASO, SAD | Planificado |
-| **RNF-005** | No funcional | Recuperación automática y políticas de reinicio en servicios | ASO, SAD | Planificado |
-| **RNF-006** | No funcional | Infraestructura como código (Docker Compose) desplegable < 10 min | ASO, IAW, SAD | Planificado |
-| **RN-001** | Negocio | Profesionalizar imagen digital de CreviPlay | IAW | Planificado |
-| **RN-002** | Negocio | Proteger la propiedad intelectual (código y assets) | SAD, ASO | Planificado |
-| **RN-003** | Negocio | Cumplimiento de normativa RGPD/LOPDGDD | SAD, ASGBD | Planificado |
-| **RN-004** | Negocio | Coste de licencias de software de 0 € (*open source*) | Todos | Planificado |
+| ID Requisito | Descripción | Tipo | ASGBD | ASO | IAW | Serv. Red | Seguridad | Estado |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **RF-001** | Catálogo web de videojuegos y fichas | Funcional | ✓ | - | ✓ | - | - | Planificado |
+| **RF-002** | Devlog y panel de administración | Funcional | ✓ | - | ✓ | - | ✓ | Planificado |
+| **RF-003** | Servidor interno de control de versiones | Funcional | ✓ | ✓ | ✓ | - | ✓ | Planificado |
+| **RF-004** | Resolución de nombres DNS interna | Funcional | - | ✓ | - | ✓ | - | Planificado |
+| **RF-005** | Transferencia segura de archivos (SFTP) | Funcional | - | ✓ | - | ✓ | ✓ | Planificado |
+| **RF-006** | Administración remota segura (SSH) | Funcional | - | ✓ | - | ✓ | ✓ | Planificado |
+| **RNF-001** | Tiempo de carga inferior a 2 segundos | No funcional | ✓ | ✓ | ✓ | ✓ | - | Planificado |
+| **RNF-002** | Diseño web responsive | No funcional | - | - | ✓ | - | - | Planificado |
+| **RNF-003** | Cifrado de comunicaciones HTTPS/TLS | No funcional | - | - | ✓ | ✓ | ✓ | Planificado |
+| **RNF-004** | Backup diario automático (BD y datos) | No funcional | ✓ | ✓ | - | - | ✓ | Planificado |
+| **RNF-005** | Alta disponibilidad y recuperación ante fallos | No funcional | ✓ | ✓ | - | ✓ | ✓ | Planificado |
+| **RNF-006** | Despliegue reproducible con Docker Compose | No funcional | - | ✓ | ✓ | ✓ | - | Planificado |
+| **RN-001** | Mejorar visibilidad e imagen del estudio | Negocio | - | - | ✓ | ✓ | - | Planificado |
+| **RN-002** | Protección de propiedad intelectual | Negocio | ✓ | ✓ | - | - | ✓ | Planificado |
+| **RN-003** | Cumplimiento RGPD / LOPDGDD | Negocio | ✓ | - | ✓ | - | ✓ | Planificado |
+| **RN-004** | Coste 0 € en licencias (open source) | Negocio | ✓ | ✓ | ✓ | ✓ | ✓ | Planificado |
