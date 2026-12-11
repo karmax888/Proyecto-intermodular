@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CreviPlay | Estudio Indie de Videojuegos</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Cabecera y navegación -->
+  <header class="header">
+    <div class="container nav-container">
+      <a href="#inicio" class="logo">CREVI<span>PLAY</span></a>
+      <nav class="nav">
+        <ul class="nav-list">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#juegos">Juegos</a></li>
+          <li><a href="#devlog">Devlog</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Portada -->
+    <section id="inicio" class="hero">
+      <div class="container hero-content">
+        <span class="badge">Estudio Indie · Talavera</span>
+        <h1>Creamos mundos pixel a pixel</h1>
+        <p>
+          Somos un estudio independiente de desarrollo de videojuegos multiplataforma.
+          Combinamos arte artesanal, mecánicas directas y tecnología propia para PC y móvil.
+        </p>
+        <div class="hero-actions">
+          <a href="#juegos" class="btn btn-primary">Ver catálogo</a>
+          <a href="#devlog" class="btn btn-secondary">Leer devlog</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo de videojuegos (RF-001) -->
+    <section id="juegos" class="section">
+      <div class="container">
+        <h2 class="section-title">Nuestros Videojuegos</h2>
+        <p class="section-subtitle">Títulos propios disponibles y en desarrollo para PC y dispositivos móviles.</p>
+
+        <div class="grid-cards">
+          <article class="card">
+            <div class="card-banner banner-1">
+              <span class="status released">Disponible</span>
+            </div>
+            <div class="card-body">
+              <h3>Neon Vinalopó</h3>
+              <p class="meta">Acción / Cyberpunk · PC &amp; Android</p>
+              <p>
+                Aventura de acción 2D con combate ágil ambientada en una ciudad futurista
+                inspirada en la industria textil mediterránea.
+              </p>
+              <div class="card-links">
+                <a href="#" class="btn btn-small">Steam</a>
+                <a href="#" class="btn btn-outline btn-small">itch.io</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-banner banner-2">
+              <span class="status dev">En desarrollo</span>
+            </div>
+            <div class="card-body">
+              <h3>Echoes of Sierra</h3>
+              <p class="meta">Exploración / Puzles 3D · PC</p>
+              <p>
+                Recorre ruinas olvidadas resolviendo acertijos ambientales con una banda sonora
+                dinámica que reacciona a cada descubrimiento.
+              </p>
+              <div class="card-links">
+                <a href="#" class="btn btn-small">Demo (itch.io)</a>
+                <a href="#devlog" class="btn btn-outline btn-small">Seguir progreso</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-banner banner-3">
+              <span class="status beta">Beta cerrada</span>
+            </div>
+            <div class="card-body">
+              <h3>BitForge Tactics</h3>
+              <p class="meta">Estrategia por turnos · PC &amp; Móvil</p>
+              <p>
+                Dirige un escuadrón de autómatas en tableros generados proceduralmente con
+                partidas rápidas y alta rejugabilidad.
+              </p>
+              <div class="card-links">
+                <a href="#contacto" class="btn btn-small">Solicitar acceso</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Devlog (RF-002) -->
+    <section id="devlog" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Devlog del Estudio</h2>
+        <p class="section-subtitle">Actualizaciones técnicas, notas de parches y avances internos de desarrollo.</p>
+
+        <div class="devlog-list">
+          <article class="devlog-item">
+            <span class="devlog-date">11 Dic 2026 · Infraestructura</span>
+            <h3>Migración de nuestro entorno de pruebas a Docker</h3>
+            <p>
+              Hemos centralizado nuestro servidor web, base de datos MariaDB y repositorio Git interno
+              en contenedores para acelerar el despliegue de nuevas compilaciones.
+            </p>
+          </article>
+
+          <article class="devlog-item">
+            <span class="devlog-date">28 Nov 2026 · Echoes of Sierra</span>
+            <h3>Optimización de iluminación y texturas en entornos 3D</h3>
+            <p>
+              Redujimos el consumo de memoria de vídeo en un 35 % manteniendo los 60 FPS estables
+              en equipos de gama media.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto con RGPD (RN-003) -->
+    <section id="contacto" class="section">
+      <div class="container contact-wrapper">
+        <div>
+          <h2 class="section-title">Contacto y Soporte</h2>
+          <p class="section-subtitle">
+            ¿Eres jugador, <em>publisher</em> o prensa? Escríbenos para soporte técnico,
+            propuestas comerciales o acceso a betas.
+          </p>
+        </div>
+
+        <form class="contact-form" action="#" method="post">
+          <div class="form-group">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" name="email" placeholder="tu@correo.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="4" placeholder="Cuéntanos en qué podemos ayudarte..." required></textarea>
+          </div>
+
+          <div class="form-check">
+            <input type="checkbox" id="rgpd" name="rgpd" required>
+            <label for="rgpd">Acepto el tratamiento de mis datos conforme a la normativa RGPD/LOPDGDD.</label>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Enviar mensaje</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 CreviPlay Studio · Talavera</p>
+      <p>Proyecto Intermodular 2.º ASIR</p>
+    </div>
+  </footer>
+</body>
+</html>
