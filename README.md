@@ -27,7 +27,7 @@ Diseñar, desplegar y documentar una infraestructura de TI completa, segura y es
 | Fase | Contenido | Documento | Estado |
 | :--- | :--- | :--- | :--- |
 | **Fase 1 (RA1)** | Caracterización del reto, análisis del contexto, DAFO, alcance y requisitos | [RA1 — Análisis](docs/ra1-analisis.md) | Completado |
-| **Fase 2 (RA2)** | Diseño de arquitectura de red, contenedores y modelo de BD | *Pendiente* | Planificado |
+| **Fase 2 (RA2)** | Diseño de arquitectura de red, contenedores y modelo de BD | [RA2 — Diseño](docs/ra2-diseno.md) | Completado |
 | **Fase 3 (RA3)** | Implementación y despliegue de servicios | *Pendiente* | Planificado |
 | **Fase 4 (RA4)** | Seguridad (*hardening*), pruebas, backups y monitorización | *Pendiente* | Planificado |
 | **Fase 5** | Memoria técnica final y defensa | *Pendiente* | Planificado |
