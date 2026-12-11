@@ -1,0 +1,1707 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentación técnica de la infraestructura TI para el estudio CreviPlay">
+      
+      
+      
+        <link rel="canonical" href="https://karmax888.github.io/Proyecto-intermodular/ra1-analisis/">
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../ra2-diseno/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>RA1 — Análisis - CreviPlay — Proyecto Intermodular ASIR</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#proyecto-intermodular-asir-ra1-caracterizacion-del-reto-y-analisis-del-contexto" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href=".." title="CreviPlay — Proyecto Intermodular ASIR" class="md-header__button md-logo" aria-label="CreviPlay — Proyecto Intermodular ASIR" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CreviPlay — Proyecto Intermodular ASIR
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              RA1 — Análisis
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="cyan"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/karmax888/Proyecto-intermodular" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="CreviPlay — Proyecto Intermodular ASIR" class="md-nav__button md-logo" aria-label="CreviPlay — Proyecto Intermodular ASIR" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    CreviPlay — Proyecto Intermodular ASIR
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/karmax888/Proyecto-intermodular" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RA1 — Análisis
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RA1 — Análisis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-analisis-y-eleccion-de-propuesta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Análisis y elección de propuesta
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Análisis y elección de propuesta">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#comparativa-de-propuestas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparativa de propuestas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eleccion-y-justificacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Elección y justificación
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-ra11-caracterizacion-del-reto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. RA1.1 — Caracterización del reto
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. RA1.1 — Caracterización del reto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-titulo-del-reto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Título del reto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-contexto-de-la-organizacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. Contexto de la organización
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-problematica-identificada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. Problemática identificada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-objetivos-del-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4. Objetivos del proyecto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-mapa-de-interesados-stakeholders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5. Mapa de interesados (Stakeholders)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-ra12-analisis-del-contexto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. RA1.2 — Análisis del contexto
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. RA1.2 — Análisis del contexto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-contexto-empresarial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Contexto empresarial
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-contexto-tecnologico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Contexto tecnológico
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-contexto-del-mercado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Contexto del mercado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-contexto-social-y-geografico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4. Contexto social y geográfico
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-analisis-dafo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5. Análisis DAFO
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-ra13-definicion-del-alcance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. RA1.3 — Definición del alcance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. RA1.3 — Definición del alcance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-alcance-funcional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Alcance funcional
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-alcance-tecnico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Alcance técnico
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-alcance-temporal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3. Alcance temporal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-alcance-de-recursos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4. Alcance de recursos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-eleccion-y-justificacion-de-la-plataforma-de-virtualizacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5. Elección y justificación de la plataforma de virtualización
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-ra14-establecimiento-de-requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. RA1.4 — Establecimiento de requisitos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. RA1.4 — Establecimiento de requisitos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-requisitos-funcionales-rf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Requisitos Funcionales (RF)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-requisitos-no-funcionales-rnf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Requisitos No Funcionales (RNF)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-requisitos-del-negocio-rn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. Requisitos del Negocio (RN)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-cobertura-por-modulos-de-asir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4. Cobertura por módulos de ASIR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-matriz-de-trazabilidad-de-requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5. Matriz de trazabilidad de requisitos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ra2-diseno/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RA2 — Diseño
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ra3-implementacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RA3 — Implementación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ra4-seguridad-pruebas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RA4 — Seguridad y Pruebas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ra5-conclusiones-defensa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fase 5 — Conclusiones y Defensa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-analisis-y-eleccion-de-propuesta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Análisis y elección de propuesta
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Análisis y elección de propuesta">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#comparativa-de-propuestas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparativa de propuestas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eleccion-y-justificacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Elección y justificación
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-ra11-caracterizacion-del-reto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. RA1.1 — Caracterización del reto
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. RA1.1 — Caracterización del reto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-titulo-del-reto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Título del reto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-contexto-de-la-organizacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. Contexto de la organización
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-problematica-identificada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. Problemática identificada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-objetivos-del-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4. Objetivos del proyecto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-mapa-de-interesados-stakeholders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5. Mapa de interesados (Stakeholders)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-ra12-analisis-del-contexto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. RA1.2 — Análisis del contexto
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. RA1.2 — Análisis del contexto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-contexto-empresarial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Contexto empresarial
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-contexto-tecnologico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Contexto tecnológico
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-contexto-del-mercado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Contexto del mercado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-contexto-social-y-geografico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4. Contexto social y geográfico
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-analisis-dafo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5. Análisis DAFO
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-ra13-definicion-del-alcance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. RA1.3 — Definición del alcance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. RA1.3 — Definición del alcance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-alcance-funcional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Alcance funcional
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-alcance-tecnico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Alcance técnico
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-alcance-temporal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3. Alcance temporal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-alcance-de-recursos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4. Alcance de recursos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-eleccion-y-justificacion-de-la-plataforma-de-virtualizacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5. Elección y justificación de la plataforma de virtualización
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-ra14-establecimiento-de-requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. RA1.4 — Establecimiento de requisitos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. RA1.4 — Establecimiento de requisitos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-requisitos-funcionales-rf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Requisitos Funcionales (RF)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-requisitos-no-funcionales-rnf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Requisitos No Funcionales (RNF)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-requisitos-del-negocio-rn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. Requisitos del Negocio (RN)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-cobertura-por-modulos-de-asir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4. Cobertura por módulos de ASIR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-matriz-de-trazabilidad-de-requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5. Matriz de trazabilidad de requisitos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="proyecto-intermodular-asir-ra1-caracterizacion-del-reto-y-analisis-del-contexto">Proyecto Intermodular ASIR — RA1: Caracterización del Reto y Análisis del Contexto</h1>
+<p><strong>Propuesta 2:</strong> Infraestructura completa de TI para el estudio de videojuegos CreviPlay<br />
+<strong>Modalidad:</strong> Trabajo individual</p>
+<hr />
+<h2 id="1-analisis-y-eleccion-de-propuesta">1. Análisis y elección de propuesta</h2>
+<p>Para el desarrollo del Proyecto Intermodular se han analizado las dos propuestas disponibles basadas en el tejido empresarial de Crevillent: <strong>UNIFAM</strong> (Asociación de Fabricantes de Alfombras) y <strong>CreviPlay</strong> (estudio independiente de desarrollo de videojuegos).</p>
+<h3 id="comparativa-de-propuestas">Comparativa de propuestas</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Criterio</th>
+<th style="text-align: left;">Propuesta 1: Asociación UNIFAM</th>
+<th style="text-align: left;">Propuesta 2: Estudio CreviPlay</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Sector</strong></td>
+<td style="text-align: left;">Textil tradicional (alfombras y moquetas).</td>
+<td style="text-align: left;">Tecnológico / Entretenimiento digital (videojuegos indie).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Necesidad principal</strong></td>
+<td style="text-align: left;">Crear infraestructura desde cero y un catálogo web centralizado para más de 15 empresas.</td>
+<td style="text-align: left;">Infraestructura de TI, servidores de desarrollo/pruebas, control de versiones, web corporativa y soporte a comunidad.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Ventajas</strong></td>
+<td style="text-align: left;">Estructura clásica muy alineada con despliegue LAMP/WordPress tradicional; problema fácil de acotar.</td>
+<td style="text-align: left;">Entorno moderno y dinámico; permite integrar servicios DevOps (Git, CI/CD, contenedores), monitorización y alta disponibilidad de forma muy natural.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Desventajas</strong></td>
+<td style="text-align: left;">Menor margen para aplicar arquitecturas modernas de despliegue continuo; enfoque más orientado a gestión de catálogos estáticos.</td>
+<td style="text-align: left;">Mayor exigencia en seguridad, rendimiento y gestión de recursos para entornos de pruebas y descargas.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="eleccion-y-justificacion">Elección y justificación</h3>
+<p>Se selecciona la <strong>Propuesta 2: Infraestructura completa de TI para el estudio de videojuegos CreviPlay</strong>.</p>
+<ul>
+<li><strong>Alineación técnica con ASIR:</strong> Un estudio de videojuegos necesita desde servicios de red básicos (DNS, DHCP, SSH, VPN) hasta servidores web, bases de datos para gestión de usuarios/juegos, repositorios internos de código y copias de seguridad automatizadas.</li>
+<li><strong>Escalabilidad y modernidad:</strong> Permite justificar de forma realista el uso de contenedores (Docker), automatización de tareas y políticas estrictas de seguridad para proteger la propiedad intelectual (código fuente y assets).</li>
+<li><strong>Viabilidad en trabajo individual:</strong> Al ser una infraestructura modular, cada servicio puede desplegarse y validarse de forma incremental en un entorno controlado.</li>
+</ul>
+<hr />
+<h2 id="2-ra11-caracterizacion-del-reto">2. RA1.1 — Caracterización del reto</h2>
+<h3 id="21-titulo-del-reto">2.1. Título del reto</h3>
+<p>Diseño e implementación de la infraestructura completa de TI, servicios de red y plataforma web para el estudio de videojuegos CreviPlay.</p>
+<h3 id="22-contexto-de-la-organizacion">2.2. Contexto de la organización</h3>
+<p>CreviPlay es un pequeño estudio independiente (indie) de desarrollo de videojuegos ubicado en Crevillent (Alicante). El estudio está formado por un equipo multidisciplinar reducido (programadores, artistas 2D/3D y diseñadores) que desarrolla títulos multiplataforma para PC y dispositivos móviles.</p>
+<p>Actualmente, el equipo trabaja de forma descentralizada con equipos personales, intercambiando archivos pesados mediante servicios gratuitos en la nube y sin un servidor centralizado que soporte su web corporativa, sus bases de datos ni sus entornos de pruebas.</p>
+<h3 id="23-problematica-identificada">2.3. Problemática identificada</h3>
+<ul>
+<li><strong>Ausencia de infraestructura centralizada:</strong> No existen servidores propios para alojar proyectos, bases de datos o herramientas internas.</li>
+<li><strong>Riesgo de pérdida de propiedad intelectual:</strong> Sin copias de seguridad automatizadas ni control de versiones interno, un fallo en un equipo local puede destruir semanas de desarrollo.</li>
+<li><strong>Falta de servicios de red y acceso seguro:</strong> Carecen de DNS interno, gestión centralizada de usuarios y acceso remoto seguro para trabajo híbrido.</li>
+<li><strong>Presencia web y comunidad limitadas:</strong> No disponen de una plataforma web propia para mostrar sus videojuegos, gestionar noticias, ofrecer soporte técnico o distribuir demos/parches.</li>
+<li><strong>Falta de entornos de pruebas aislados:</strong> Los desarrolladores prueban servicios y bases de datos en sus propios equipos, provocando inconsistencias.</li>
+</ul>
+<h3 id="24-objetivos-del-proyecto">2.4. Objetivos del proyecto</h3>
+<p><strong>Objetivo general:</strong><br />
+Diseñar, desplegar y documentar una infraestructura de TI completa, segura y escalable para CreviPlay que soporte tanto su operativa interna de desarrollo como su presencia web pública.</p>
+<p><strong>Objetivos específicos:</strong></p>
+<ol>
+<li>Implementar una arquitectura virtualizada basada en contenedores que aloje todos los servicios del estudio.</li>
+<li>Desplegar los servicios de red esenciales (DNS, SSH, proxy inverso HTTP/HTTPS y transferencia segura de archivos).</li>
+<li>Implantar un sistema gestor de bases de datos (SGBD) para la plataforma web y la gestión interna de proyectos/usuarios.</li>
+<li>Desplegar el portal web corporativo de CreviPlay con escaparate de videojuegos, blog de desarrollo (devlog) y área de gestión.</li>
+<li>Configurar medidas de seguridad perimetral, cifrado de comunicaciones (TLS/SSL), control de accesos y copias de seguridad automatizadas.</li>
+<li>Automatizar tareas de administración, monitorización y respaldo mediante scripts en Linux.</li>
+</ol>
+<h3 id="25-mapa-de-interesados-stakeholders">2.5. Mapa de interesados (Stakeholders)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Interesado</th>
+<th style="text-align: left;">Clasificación</th>
+<th style="text-align: left;">Nivel de Interés</th>
+<th style="text-align: left;">Nivel de Influencia</th>
+<th style="text-align: left;">Necesidades y expectativas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Dirección del estudio (CreviPlay)</strong></td>
+<td style="text-align: left;">Primario</td>
+<td style="text-align: left;">Alto</td>
+<td style="text-align: left;">Alto</td>
+<td style="text-align: left;">Infraestructura fiable, bajo coste, protección de propiedad intelectual y buena imagen corporativa.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Equipo de desarrollo y arte</strong></td>
+<td style="text-align: left;">Primario</td>
+<td style="text-align: left;">Alto</td>
+<td style="text-align: left;">Medio</td>
+<td style="text-align: left;">Acceso rápido y seguro a repositorios, entornos de pruebas estables y sin pérdidas de datos.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Administrador de sistemas (Alumno)</strong></td>
+<td style="text-align: left;">Primario</td>
+<td style="text-align: left;">Alto</td>
+<td style="text-align: left;">Alto</td>
+<td style="text-align: left;">Cumplir todos los requisitos técnicos de los módulos de ASIR y entregar documentación clara.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tutor del Proyecto Intermodular</strong></td>
+<td style="text-align: left;">Primario</td>
+<td style="text-align: left;">Medio</td>
+<td style="text-align: left;">Alto</td>
+<td style="text-align: left;">Evaluar el cumplimiento de los RA, la viabilidad técnica y la justificación de decisiones.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Jugadores y comunidad</strong></td>
+<td style="text-align: left;">Secundario</td>
+<td style="text-align: left;">Medio</td>
+<td style="text-align: left;">Bajo</td>
+<td style="text-align: left;">Web rápida, segura (HTTPS), accesible desde móvil y con información actualizada de los juegos.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Publishers e inversores</strong></td>
+<td style="text-align: left;">Secundario</td>
+<td style="text-align: left;">Bajo</td>
+<td style="text-align: left;">Medio</td>
+<td style="text-align: left;">Percepción de profesionalidad técnica y madurez operativa del estudio.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-ra12-analisis-del-contexto">3. RA1.2 — Análisis del contexto</h2>
+<h3 id="31-contexto-empresarial">3.1. Contexto empresarial</h3>
+<p>CreviPlay opera como una microempresa tecnológica (entre 5 y 10 personas) con un modelo de negocio basado en el desarrollo y publicación digital de videojuegos propios en plataformas como Steam, itch.io o tiendas móviles, complementado ocasionalmente con servicios de desarrollo para terceros. Su estructura es ágil, pero cuenta con un presupuesto de TI ajustado que exige soluciones <em>open source</em> y eficientes.</p>
+<h3 id="32-contexto-tecnologico">3.2. Contexto tecnológico</h3>
+<p>El nivel de digitalización del equipo es alto en herramientas de creación (motores como Unity o Godot, diseño gráfico), pero muy bajo en infraestructura de sistemas y redes. No disponen de servidores dedicados, políticas de backup 3-2-1, cortafuegos corporativo ni segmentación de servicios.</p>
+<h3 id="33-contexto-del-mercado">3.3. Contexto del mercado</h3>
+<p>El sector del videojuego en España y a nivel global mantiene un crecimiento sostenido, con un ecosistema indie muy competitivo. Las tendencias actuales exigen:</p>
+<ul>
+<li>Comunicación directa con la comunidad (devlogs, soporte y transparencia).</li>
+<li>Despliegue ágil de actualizaciones y entornos reproducibles.</li>
+<li>Alta ciberseguridad para evitar filtraciones de código fuente o ataques DDoS a portales web.</li>
+</ul>
+<h3 id="34-contexto-social-y-geografico">3.4. Contexto social y geográfico</h3>
+<p>Ubicado en Crevillent (Alicante), un municipio históricamente vinculado a la industria textil y de servicios, CreviPlay representa la diversificación hacia la economía digital y el talento tecnológico joven de la comarca del Baix Vinalopó. Su ubicación permite aprovechar costes operativos más reducidos que en grandes capitales, apoyándose en el teletrabajo y la conectividad de fibra óptica para operar en un mercado global.</p>
+<h3 id="35-analisis-dafo">3.5. Análisis DAFO</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>FORTALEZAS (Interno)</strong></th>
+<th style="text-align: left;"><strong>DEBILIDADES (Interno)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">• Equipo joven con alta capacidad de adaptación tecnológica.<br>• Estructura ágil sin infraestructura heredada (<em>legacy</em>) que limite el diseño.<br>• Uso de software libre que reduce costes de licencias.</td>
+<td style="text-align: left;">• Presupuesto limitado para hardware físico o nube comercial.<br>• Ausencia previa de administración de sistemas dedicada.<br>• Dependencia actual de equipos personales sin copias de seguridad.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>OPORTUNIDADES (Externo)</strong></th>
+<th style="text-align: left;"><strong>AMENAZAS (Externo)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">• Crecimiento del mercado global de videojuegos indie.<br>• Madurez de tecnologías de contenedores (Docker) para desplegar servicios profesionales a bajo coste.<br>• Posibilidad de captar talento local de ciclos formativos como ASIR.</td>
+<td style="text-align: left;">• Alta competencia internacional en el sector.<br>• Incremento de ciberataques (ransomware, robo de código) dirigidos a pymes tecnológicas.<br>• Caídas de servicio durante lanzamientos que dañen la reputación del estudio.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-ra13-definicion-del-alcance">4. RA1.3 — Definición del alcance</h2>
+<h3 id="41-alcance-funcional">4.1. Alcance funcional</h3>
+<p><strong>Incluido en el proyecto:</strong></p>
+<ul>
+<li>Infraestructura virtualizada completa con segmentación de redes internas.</li>
+<li>Portal web corporativo de CreviPlay (catálogo de juegos, noticias/devlog, formulario de contacto y panel de administración).</li>
+<li>Base de datos relacional para el portal web y la gestión interna.</li>
+<li>Servicios de red corporativos: DNS interno, acceso remoto seguro (SSH con claves), transferencia segura de archivos (SFTP) y proxy inverso con HTTPS.</li>
+<li>Servicio de control de versiones interno (Gitea o GitLab ligero) para el equipo de desarrollo.</li>
+<li>Sistema de copias de seguridad automatizadas y monitorización básica del estado de los servicios.</li>
+</ul>
+<p><strong>Excluido del proyecto:</strong></p>
+<ul>
+<li>Desarrollo del código fuente de los videojuegos del estudio.</li>
+<li>Implementación de servidores dedicados de juego multijugador en tiempo real (<em>matchmaking</em> de baja latencia).</li>
+<li>Pasarela de pagos o tienda e-commerce propia (las ventas se realizan mediante enlaces externos a Steam/itch.io).</li>
+<li>Adquisición de hardware físico empresarial de alto coste.</li>
+</ul>
+<h3 id="42-alcance-tecnico">4.2. Alcance técnico</h3>
+<ul>
+<li><strong>Plataforma de despliegue:</strong> Docker y Docker Compose sobre sistema anfitrión GNU/Linux (Ubuntu Server).</li>
+<li><strong>Sistemas Operativos:</strong> Ubuntu Server / Debian (contenedores y host).</li>
+<li><strong>Servicios Web y Proxy:</strong> Nginx (proxy inverso y terminación SSL/TLS) y Apache/PHP o WordPress/aplicación web a medida.</li>
+<li><strong>Base de Datos:</strong> MariaDB o PostgreSQL.</li>
+<li><strong>Servicios de Red:</strong> BIND9 / Dnsmasq (DNS), OpenSSH (administración remota y SFTP).</li>
+<li><strong>Seguridad y Alta Disponibilidad:</strong> Cortafuegos UFW/iptables, certificados SSL/TLS, Fail2ban, réplica/volúmenes persistentes y políticas de reinicio automático (<code>restart: always</code>) + backups programados con <code>cron</code> y scripts en Bash.</li>
+</ul>
+<h3 id="43-alcance-temporal">4.3. Alcance temporal</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Fase</th>
+<th style="text-align: left;">Hitos y entregables principales</th>
+<th style="text-align: left;">Temporalización estimada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Fase 1: Análisis (RA1)</strong></td>
+<td style="text-align: left;">Elección de propuesta, caracterización del reto, DAFO, alcance y matriz de requisitos.</td>
+<td style="text-align: left;">Mes 1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Fase 2: Diseño (RA2)</strong></td>
+<td style="text-align: left;">Arquitectura de red, esquema de contenedores, modelo de BD y planificación de recursos.</td>
+<td style="text-align: left;">Mes 2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Fase 3: Implementación (RA3)</strong></td>
+<td style="text-align: left;">Despliegue de contenedores, configuración de servicios de red, BD, web y scripts de automatización.</td>
+<td style="text-align: left;">Meses 3-4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Fase 4: Seguridad y pruebas (RA4)</strong></td>
+<td style="text-align: left;">Endurecimiento (<em>hardening</em>), pruebas de carga, simulación de fallos, backups y monitorización.</td>
+<td style="text-align: left;">Mes 5</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Fase 5: Documentación y defensa</strong></td>
+<td style="text-align: left;">Memoria técnica final en GitHub/MkDocs y defensa individual del proyecto.</td>
+<td style="text-align: left;">Mes 6</td>
+</tr>
+</tbody>
+</table>
+<h3 id="44-alcance-de-recursos">4.4. Alcance de recursos</h3>
+<ul>
+<li><strong>Recursos humanos:</strong> Desarrollo 100 % individual por el alumno, con seguimiento periódico del tutor del módulo.</li>
+<li><strong>Recursos materiales:</strong> Ordenador personal/equipo del aula con soporte de virtualización (mínimo 8-16 GB de RAM y 4 núcleos) y conexión a Internet.</li>
+<li><strong>Presupuesto:</strong> 0 € en licencias de software (<em>stack</em> 100 % <em>open source</em> y gratuito en entorno de laboratorio).</li>
+</ul>
+<h3 id="45-eleccion-y-justificacion-de-la-plataforma-de-virtualizacion">4.5. Elección y justificación de la plataforma de virtualización</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Plataforma</th>
+<th style="text-align: left;">Ventajas</th>
+<th style="text-align: left;">Inconvenientes para este proyecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>GNS3</strong></td>
+<td style="text-align: left;">Excelente para simular routers Cisco y topologías de red complejas.</td>
+<td style="text-align: left;">Alto consumo de RAM/CPU al levantar múltiples servidores completos; menos ágil para desplegar servicios web y DevOps modernos.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>AWS</strong></td>
+<td style="text-align: left;">Escalabilidad real en la nube y servicios gestionados profesionales.</td>
+<td style="text-align: left;">Riesgo de costes inesperados fuera de la capa gratuita; dependencia de conexión constante y límites de cuentas educativas.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Docker</strong></td>
+<td style="text-align: left;">Consumo mínimo de recursos, despliegue reproducible mediante código (<code>docker-compose.yml</code>), aislamiento por servicio y estándar actual en estudios de software.</td>
+<td style="text-align: left;">No simula hardware de red de capa 2/3 complejo (aunque sí redes virtuales aisladas).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Decisión:</strong> Se elige <strong>Docker (con Docker Compose sobre Linux)</strong>. Permite levantar toda la infraestructura de CreviPlay (web, base de datos, DNS, proxy inverso, repositorio Git y monitorización) en un único equipo local con total reproducibilidad, facilidad para versionar la infraestructura en GitHub y un rendimiento óptimo para trabajo individual.</p>
+<hr />
+<h2 id="5-ra14-establecimiento-de-requisitos">5. RA1.4 — Establecimiento de requisitos</h2>
+<h3 id="51-requisitos-funcionales-rf">5.1. Requisitos Funcionales (RF)</h3>
+<ul>
+<li><strong>RF-001:</strong> El portal web debe mostrar el catálogo de videojuegos de CreviPlay con ficha técnica, capturas y enlaces de descarga.</li>
+<li><strong>RF-002:</strong> La plataforma debe incluir un blog de desarrollo (devlog) y un panel de administración con autenticación para publicar noticias.</li>
+<li><strong>RF-003:</strong> El sistema debe proporcionar un servidor de control de versiones interno para alojar los proyectos del estudio.</li>
+<li><strong>RF-004:</strong> La infraestructura debe resolver nombres de dominio internos mediante un servicio DNS propio.</li>
+<li><strong>RF-005:</strong> El sistema debe permitir la transferencia segura de archivos (assets y compilaciones) mediante SFTP.</li>
+<li><strong>RF-006:</strong> El administrador debe poder gestionar usuarios, permisos y servicios de forma remota y segura mediante SSH.</li>
+</ul>
+<h3 id="52-requisitos-no-funcionales-rnf">5.2. Requisitos No Funcionales (RNF)</h3>
+<ul>
+<li><strong>RNF-001:</strong> El tiempo de carga del portal web corporativo debe ser inferior a 2 segundos en condiciones normales.</li>
+<li><strong>RNF-002:</strong> El diseño del portal web debe ser <em>responsive</em>, adaptándose a ordenadores, tabletas y móviles.</li>
+<li><strong>RNF-003:</strong> Todas las comunicaciones web deben estar cifradas mediante HTTPS (TLS 1.2 o superior).</li>
+<li><strong>RNF-004:</strong> El sistema debe realizar copias de seguridad automáticas diarias de las bases de datos y archivos críticos.</li>
+<li><strong>RNF-005:</strong> Los servicios críticos deben disponer de recuperación automática ante fallos y políticas de reinicio para garantizar alta disponibilidad.</li>
+<li><strong>RNF-006:</strong> La infraestructura debe estar completamente definida como código (Docker Compose) para permitir su redespliegue en menos de 10 minutos.</li>
+</ul>
+<h3 id="53-requisitos-del-negocio-rn">5.3. Requisitos del Negocio (RN)</h3>
+<ul>
+<li><strong>RN-001:</strong> Profesionalizar la imagen digital de CreviPlay para atraer jugadores, <em>publishers</em> e inversores.</li>
+<li><strong>RN-002:</strong> Proteger la propiedad intelectual del estudio evitando pérdidas de código o accesos no autorizados.</li>
+<li><strong>RN-003:</strong> Garantizar el cumplimiento de la normativa vigente de protección de datos (RGPD/LOPDGDD) en formularios y cuentas de usuario.</li>
+<li><strong>RN-004:</strong> Mantener un coste de licencias de software de 0 € mediante el uso de tecnologías <em>open source</em>.</li>
+</ul>
+<h3 id="54-cobertura-por-modulos-de-asir">5.4. Cobertura por módulos de ASIR</h3>
+<ul>
+<li><strong>ASGBD:</strong> Instalación, configuración, optimización, gestión de usuarios/permisos y copias de seguridad de la base de datos (MariaDB/PostgreSQL).</li>
+<li><strong>ASO:</strong> Administración del host Linux, gestión de usuarios/grupos, automatización con scripts Bash, programación de tareas (<code>cron</code>) y monitorización de recursos.</li>
+<li><strong>IAW:</strong> Despliegue y configuración de la aplicación web corporativa, integración con la base de datos y entorno de contenedores.</li>
+<li><strong>Servicios de Red e Internet (SRI):</strong> Configuración de DNS interno, proxy inverso Nginx, HTTP/HTTPS, SSH y SFTP.</li>
+<li><strong>Seguridad y Alta Disponibilidad (SAD):</strong> Cifrado SSL/TLS, cortafuegos, protección contra fuerza bruta (Fail2ban), control de accesos, backups automatizados y recuperación ante fallos.</li>
+</ul>
+<h3 id="55-matriz-de-trazabilidad-de-requisitos">5.5. Matriz de trazabilidad de requisitos</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">ID Requisito</th>
+<th style="text-align: left;">Descripción</th>
+<th style="text-align: left;">Tipo</th>
+<th style="text-align: center;">ASGBD</th>
+<th style="text-align: center;">ASO</th>
+<th style="text-align: center;">IAW</th>
+<th style="text-align: center;">Serv. Red</th>
+<th style="text-align: center;">Seguridad</th>
+<th style="text-align: center;">Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>RF-001</strong></td>
+<td style="text-align: left;">Catálogo web de videojuegos y fichas</td>
+<td style="text-align: left;">Funcional</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">Planificado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RF-002</strong></td>
+<td style="text-align: left;">Devlog y panel de administración</td>
+<td style="text-align: left;">Funcional</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">Planificado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RF-003</strong></td>
+<td style="text-align: left;">Servidor interno de control de versiones</td>
+<td style="text-align: left;">Funcional</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">Planificado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RF-004</strong></td>
+<td style="text-align: left;">Resolución de nombres DNS interna</td>
+<td style="text-align: left;">Funcional</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">Planificado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RF-005</strong></td>
+<td style="text-align: left;">Transferencia segura de archivos (SFTP)</td>
+<td style="text-align: left;">Funcional</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">Planificado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RF-006</strong></td>
+<td style="text-align: left;">Administración remota segura (SSH)</td>
+<td style="text-align: left;">Funcional</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">Planificado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RNF-001</strong></td>
+<td style="text-align: left;">Tiempo de carga inferior a 2 segundos</td>
+<td style="text-align: left;">No funcional</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">Planificado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RNF-002</strong></td>
+<td style="text-align: left;">Diseño web responsive</td>
+<td style="text-align: left;">No funcional</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">Planificado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RNF-003</strong></td>
+<td style="text-align: left;">Cifrado de comunicaciones HTTPS/TLS</td>
+<td style="text-align: left;">No funcional</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">Planificado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RNF-004</strong></td>
+<td style="text-align: left;">Backup diario automático (BD y datos)</td>
+<td style="text-align: left;">No funcional</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">Planificado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RNF-005</strong></td>
+<td style="text-align: left;">Alta disponibilidad y recuperación ante fallos</td>
+<td style="text-align: left;">No funcional</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">Planificado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RNF-006</strong></td>
+<td style="text-align: left;">Despliegue reproducible con Docker Compose</td>
+<td style="text-align: left;">No funcional</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">Planificado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RN-001</strong></td>
+<td style="text-align: left;">Mejorar visibilidad e imagen del estudio</td>
+<td style="text-align: left;">Negocio</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">Planificado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RN-002</strong></td>
+<td style="text-align: left;">Protección de propiedad intelectual</td>
+<td style="text-align: left;">Negocio</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">Planificado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RN-003</strong></td>
+<td style="text-align: left;">Cumplimiento RGPD / LOPDGDD</td>
+<td style="text-align: left;">Negocio</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">Planificado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RN-004</strong></td>
+<td style="text-align: left;">Coste 0 € en licencias (open source)</td>
+<td style="text-align: left;">Negocio</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">Planificado</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

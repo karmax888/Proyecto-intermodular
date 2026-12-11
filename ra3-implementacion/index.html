@@ -1,0 +1,985 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentación técnica de la infraestructura TI para el estudio CreviPlay">
+      
+      
+      
+        <link rel="canonical" href="https://karmax888.github.io/Proyecto-intermodular/ra3-implementacion/">
+      
+      
+        <link rel="prev" href="../ra2-diseno/">
+      
+      
+        <link rel="next" href="../ra4-seguridad-pruebas/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>RA3 — Implementación - CreviPlay — Proyecto Intermodular ASIR</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#proyecto-intermodular-asir-ra3-implementacion-y-despliegue" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href=".." title="CreviPlay — Proyecto Intermodular ASIR" class="md-header__button md-logo" aria-label="CreviPlay — Proyecto Intermodular ASIR" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CreviPlay — Proyecto Intermodular ASIR
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              RA3 — Implementación
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="cyan"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/karmax888/Proyecto-intermodular" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="CreviPlay — Proyecto Intermodular ASIR" class="md-nav__button md-logo" aria-label="CreviPlay — Proyecto Intermodular ASIR" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    CreviPlay — Proyecto Intermodular ASIR
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/karmax888/Proyecto-intermodular" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ra1-analisis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RA1 — Análisis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ra2-diseno/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RA2 — Diseño
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RA3 — Implementación
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RA3 — Implementación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-resumen-de-la-implementacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Resumen de la implementación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-implementacion-del-portal-web-corporativo-infraweb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Implementación del portal web corporativo (infra/web/)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-despliegue-de-la-infraestructura-con-docker-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Despliegue de la infraestructura con Docker Compose
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Despliegue de la infraestructura con Docker Compose">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-segmentacion-de-redes-y-direccionamiento-estatico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Segmentación de redes y direccionamiento estático
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-preparacion-del-entorno-y-arranque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Preparación del entorno y arranque
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-configuracion-de-servicios-clave" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Configuración de servicios clave
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Configuración de servicios clave">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-proxy-inverso-nginx-infranginxdefaultconf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Proxy inverso Nginx (infra/nginx/default.conf)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-base-de-datos-mariadb-infradbinitsql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Base de datos MariaDB (infra/db/init.sql)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-servidor-dns-interno-bind9-infradns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3. Servidor DNS interno BIND9 (infra/dns/)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-pruebas-de-verificacion-y-resolucion-de-incidencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Pruebas de verificación y resolución de incidencias
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Pruebas de verificación y resolución de incidencias">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-matriz-de-verificacion-funcional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Matriz de verificación funcional
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-incidencias-resueltas-durante-el-despliegue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Incidencias resueltas durante el despliegue
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ra4-seguridad-pruebas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RA4 — Seguridad y Pruebas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ra5-conclusiones-defensa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fase 5 — Conclusiones y Defensa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-resumen-de-la-implementacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Resumen de la implementación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-implementacion-del-portal-web-corporativo-infraweb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Implementación del portal web corporativo (infra/web/)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-despliegue-de-la-infraestructura-con-docker-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Despliegue de la infraestructura con Docker Compose
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Despliegue de la infraestructura con Docker Compose">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-segmentacion-de-redes-y-direccionamiento-estatico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Segmentación de redes y direccionamiento estático
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-preparacion-del-entorno-y-arranque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Preparación del entorno y arranque
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-configuracion-de-servicios-clave" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Configuración de servicios clave
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Configuración de servicios clave">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-proxy-inverso-nginx-infranginxdefaultconf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Proxy inverso Nginx (infra/nginx/default.conf)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-base-de-datos-mariadb-infradbinitsql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Base de datos MariaDB (infra/db/init.sql)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-servidor-dns-interno-bind9-infradns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3. Servidor DNS interno BIND9 (infra/dns/)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-pruebas-de-verificacion-y-resolucion-de-incidencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Pruebas de verificación y resolución de incidencias
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Pruebas de verificación y resolución de incidencias">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-matriz-de-verificacion-funcional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Matriz de verificación funcional
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-incidencias-resueltas-durante-el-despliegue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Incidencias resueltas durante el despliegue
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="proyecto-intermodular-asir-ra3-implementacion-y-despliegue">Proyecto Intermodular ASIR — RA3: Implementación y Despliegue</h1>
+<p><strong>Proyecto:</strong> Infraestructura completa de TI para el estudio de videojuegos <strong>CreviPlay</strong><br />
+<strong>Fase:</strong> Fase 3 — Desarrollo del portal web, despliegue de contenedores Docker y verificación de servicios</p>
+<hr />
+<h2 id="1-resumen-de-la-implementacion">1. Resumen de la implementación</h2>
+<p>Siguiendo la arquitectura definida en el RA2, se ha implementado la infraestructura completa como código (<em>Infrastructure as Code</em>) mediante <strong>Docker Compose</strong>, junto con el portal web corporativo de <strong>CreviPlay</strong> desarrollado a medida en <strong>HTML5 y CSS3</strong>.</p>
+<p>La estructura desplegada dentro del directorio <code>infra/</code> incluye:</p>
+<ul>
+<li><code>infra/docker-compose.yml</code>: orquestación de los 7 servicios, 3 redes virtuales segmentadas y 4 volúmenes persistentes.</li>
+<li><code>infra/.env.example</code>: plantilla pública de variables de entorno (el archivo <code>.env</code> con credenciales reales permanece excluido en <code>.gitignore</code>).</li>
+<li><code>infra/web/</code>: código fuente HTML5 y CSS3 del portal corporativo (<code>index.html</code> y <code>css/styles.css</code>).</li>
+<li><code>infra/nginx/default.conf</code>: configuración del proxy inverso y <em>Virtual Hosts</em> HTTP.</li>
+<li><code>infra/db/init.sql</code>: script de inicialización automática de bases de datos, usuarios con mínimo privilegio y esquema relacional.</li>
+<li><code>infra/dns/</code>: configuración de <strong>BIND9</strong> con zona directa (<code>creviplay.local</code>) e inversa (<code>172.20.30.0/24</code>).</li>
+</ul>
+<hr />
+<h2 id="2-implementacion-del-portal-web-corporativo-infraweb">2. Implementación del portal web corporativo (<code>infra/web/</code>)</h2>
+<p>En lugar de utilizar un CMS pesado, se ha maquetado un portal ligero propio en <strong>HTML5 semántico</strong> y <strong>CSS3 moderno</strong> (Flexbox, CSS Grid y <em>media queries</em> para diseño <em>responsive</em>), servido por el contenedor <code>creviplay-web</code> (<code>php:8.2-apache</code>) detrás del proxy inverso Nginx.</p>
+<p>Secciones implementadas:
+* <strong>Portada (<em>Hero</em>):</strong> presentación del estudio y accesos directos al catálogo y al <em>devlog</em>.
+* <strong>Catálogo de videojuegos (<code>RF-001</code>):</strong> tarjetas <em>responsive</em> con estado del proyecto (<em>Disponible</em>, <em>En desarrollo</em>, <em>Beta cerrada</em>) y enlaces a plataformas externas (Steam / itch.io).
+* <strong>Devlog del estudio (<code>RF-002</code>):</strong> listado cronológico de actualizaciones técnicas y notas de desarrollo.
+* <strong>Formulario de contacto (<code>RN-003</code>):</strong> campos validados con casilla obligatoria de consentimiento RGPD/LOPDGDD.</p>
+<hr />
+<h2 id="3-despliegue-de-la-infraestructura-con-docker-compose">3. Despliegue de la infraestructura con Docker Compose</h2>
+<h3 id="31-segmentacion-de-redes-y-direccionamiento-estatico">3.1. Segmentación de redes y direccionamiento estático</h3>
+<p>Se han creado tres redes <code>bridge</code> aisladas en <code>infra/docker-compose.yml</code>:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Red Docker</th>
+<th style="text-align: left;">Subred</th>
+<th style="text-align: center;">Aislamiento</th>
+<th style="text-align: left;">IPs estáticas asignadas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>net_frontend</code></td>
+<td style="text-align: left;"><code>172.20.10.0/24</code></td>
+<td style="text-align: center;">No</td>
+<td style="text-align: left;"><code>creviplay-proxy</code> (<code>172.20.10.10</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>net_backend</code></td>
+<td style="text-align: left;"><code>172.20.20.0/24</code></td>
+<td style="text-align: center;"><code>internal: true</code></td>
+<td style="text-align: left;">Red exclusiva para tráfico hacia <code>creviplay-db</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>net_interna</code></td>
+<td style="text-align: left;"><code>172.20.30.0/24</code></td>
+<td style="text-align: center;">No</td>
+<td style="text-align: left;"><code>creviplay-proxy</code> (<code>172.20.30.10</code>), <code>creviplay-dns</code> (<code>172.20.30.20</code>), <code>creviplay-sftp</code> (<code>172.20.30.30</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-preparacion-del-entorno-y-arranque">3.2. Preparación del entorno y arranque</h3>
+<ol>
+<li>Creación del archivo local de credenciales a partir de la plantilla (verificando mediante <code>git status</code> que <code>.gitignore</code> impide su subida al repositorio):
+   <div class="highlight"><pre><span></span><code>cp<span class="w"> </span>infra/.env.example<span class="w"> </span>infra/.env
+</code></pre></div></li>
+<li>Despliegue en segundo plano y comprobación de estado:
+   <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>infra
+docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
+docker<span class="w"> </span>compose<span class="w"> </span>ps
+</code></pre></div></li>
+</ol>
+<hr />
+<h2 id="4-configuracion-de-servicios-clave">4. Configuración de servicios clave</h2>
+<h3 id="41-proxy-inverso-nginx-infranginxdefaultconf">4.1. Proxy inverso Nginx (<code>infra/nginx/default.conf</code>)</h3>
+<p>Centraliza el tráfico entrante por los puertos <code>80</code> y <code>443</code> y enruta las peticiones según el nombre de dominio (<em>Virtual Host</em>):
+* <code>www.creviplay.local</code> / <code>localhost</code> → <code>http://creviplay-web:80</code>
+* <code>git.creviplay.local</code> → <code>http://creviplay-git:3000</code> (con <code>client_max_body_size 512M</code> para repositorios con assets)
+* <code>status.creviplay.local</code> → <code>http://creviplay-monitor:3001</code> (con soporte WebSockets para Uptime Kuma)</p>
+<h3 id="42-base-de-datos-mariadb-infradbinitsql">4.2. Base de datos MariaDB (<code>infra/db/init.sql</code>)</h3>
+<p>En el primer arranque del contenedor <code>creviplay-db</code>, MariaDB ejecuta automáticamente <code>init.sql</code>, creando:
+* Dos bases de datos independientes con codificación <code>utf8mb4</code>: <code>creviplay_web</code> y <code>creviplay_gitea</code>.
+* Dos cuentas dedicadas (<code>web_user</code> y <code>gitea_user</code>) con permisos restringidos exclusivamente a su respectiva base de datos.
+* Las cuatro tablas del modelo lógico de <code>creviplay_web</code>: <code>usuarios</code>, <code>videojuegos</code>, <code>devlog_posts</code> (con claves foráneas <code>fk_devlog_autor</code> y <code>fk_devlog_juego</code>) y <code>mensajes_contacto</code>.</p>
+<h3 id="43-servidor-dns-interno-bind9-infradns">4.3. Servidor DNS interno BIND9 (<code>infra/dns/</code>)</h3>
+<p>Configurado como servidor maestro para <code>creviplay.local</code> y su zona inversa <code>30.20.172.in-addr.arpa</code>, con reenviadores externos (<code>1.1.1.1</code> y <code>8.8.8.8</code>) para consultas hacia Internet.</p>
+<hr />
+<h2 id="5-pruebas-de-verificacion-y-resolucion-de-incidencias">5. Pruebas de verificación y resolución de incidencias</h2>
+<h3 id="51-matriz-de-verificacion-funcional">5.1. Matriz de verificación funcional</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Prueba</th>
+<th style="text-align: left;">Comando / Acción</th>
+<th style="text-align: left;">Resultado esperado</th>
+<th style="text-align: center;">Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Estado de contenedores</td>
+<td style="text-align: left;"><code>docker compose ps</code></td>
+<td style="text-align: left;">Los 7 contenedores en estado <code>Up</code> (<code>creviplay-monitor</code> <code>healthy</code>)</td>
+<td style="text-align: center;">Superada</td>
+</tr>
+<tr>
+<td style="text-align: left;">Acceso web vía proxy</td>
+<td style="text-align: left;">Navegador en <code>http://localhost</code></td>
+<td style="text-align: left;">Carga correcta del portal HTML5/CSS3 de CreviPlay</td>
+<td style="text-align: center;">Superada</td>
+</tr>
+<tr>
+<td style="text-align: left;">Resolución DNS directa</td>
+<td style="text-align: left;"><code>nslookup www.creviplay.local 127.0.0.1</code></td>
+<td style="text-align: left;">Respuesta <code>172.20.10.10</code> desde <code>creviplay-dns</code></td>
+<td style="text-align: center;">Superada</td>
+</tr>
+<tr>
+<td style="text-align: left;">Inicialización de BD</td>
+<td style="text-align: left;"><code>docker exec creviplay-db mariadb -u root -p... -e "SHOW DATABASES; USE creviplay_web; SHOW TABLES;"</code></td>
+<td style="text-align: left;">Existencia de <code>creviplay_web</code>, <code>creviplay_gitea</code> y las 4 tablas</td>
+<td style="text-align: center;">Superada</td>
+</tr>
+<tr>
+<td style="text-align: left;">Protección de secretos</td>
+<td style="text-align: left;"><code>git status</code> tras crear <code>infra/.env</code></td>
+<td style="text-align: left;">Archivo <code>.env</code> ignorado por Git</td>
+<td style="text-align: center;">Superada</td>
+</tr>
+</tbody>
+</table>
+<h3 id="52-incidencias-resueltas-durante-el-despliegue">5.2. Incidencias resueltas durante el despliegue</h3>
+<ol>
+<li><strong>Habilitación de virtualización en entorno Windows (WSL 2):</strong> durante la puesta en marcha de Docker Desktop en el equipo de laboratorio se activaron las características <code>VirtualMachinePlatform</code> y <code>Microsoft-Windows-Subsystem-Linux</code> mediante PowerShell con privilegios de administrador y reinicio del sistema.</li>
+<li><strong>Error de validación YAML en <code>docker-compose.yml</code>:</strong> al añadir el servicio <code>creviplay-dns</code>, una indentación incorrecta generó el error <code>additional properties 'creviplay-dns' not allowed</code>. Se corrigió la alineación de bloques bajo <code>services:</code>, validando y levantando los 7 contenedores sin errores.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
